@@ -1,4 +1,5 @@
 ---
+id: 588299
 name: IndieWeb Photos
 description: A random photo from your blog
 strategy: polling
