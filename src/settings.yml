@@ -18,6 +18,8 @@ custom_fields:
     description: >-
       Shows a random photo from your own blog, with the place, the date of the post and the camera below it. Two portrait photos from the same post share a widescreen display, and two landscape photos share an upright one.
       <br><br>
+      Built for <a href="https://blog.notmyhostna.me/photos">blog.notmyhostna.me</a>. It should also work with other blogs that support <a href="https://micropub.spec.indieweb.org">Micropub</a> and send the details listed under "What your blog needs".
+      <br><br>
       <b>Setup</b><br>
       1. Find your blog's Micropub endpoint. It's the address in the <i>rel="micropub"</i> link of your home page.<br>
       2. Create an access token on your blog. The plugin only reads, so give the token as few permissions as your blog allows.<br>
@@ -31,8 +33,14 @@ custom_fields:
       5. The Micropub endpoint is your address followed by <i>/wp-json/micropub/1.0/endpoint</i>.<br>
       WordPress only lists photos that were posted with a Micropub app. Images added in the block editor don't show up, and there is no camera name.
       <br><br>
-      Your blog has to answer Micropub's <i>q=source</i> query with a list of posts. The plugin picks from the newest 100 photo posts and leaves out drafts.
-    github_url: https://github.com/dewey
+      <b>What your blog needs</b><br>
+      • Post list (required): the Micropub endpoint answers <i>q=source</i> with a list of posts under <i>items</i>, each with its images in <i>photo</i>. This is an extension that not every Micropub server has. The plugin picks from the newest 100 photo posts and leaves out drafts.<br>
+      • Date: <i>published</i> on the post.<br>
+      • Place: <i>location</i> on the post, as an address (<i>h-adr</i>), a named place (<i>h-card</i>) or plain text. Coordinates alone are not shown.<br>
+      • Camera: <i>exif.camera</i> on each photo, next to its <i>value</i> and <i>alt</i>. This is our own addition and not part of Micropub.<br>
+      The footer leaves out whatever your blog doesn't send.
+    github_url: https://github.com/dewey/trmnl-indiepub-photos-plugin
+    learn_more_url: https://blog.notmyhostna.me/photos
   - keyname: micropub_url
     field_type: url
     name: Micropub endpoint
