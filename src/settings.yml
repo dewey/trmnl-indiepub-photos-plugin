@@ -23,6 +23,14 @@ custom_fields:
       2. Create an access token on your blog. The plugin only reads, so give the token as few permissions as your blog allows.<br>
       3. Paste both into this plugin's settings.
       <br><br>
+      <b>WordPress</b><br>
+      1. Install and activate the <i>IndieAuth</i> and <i>Micropub</i> plugins.<br>
+      2. Open Users → Manage Tokens. Under Add Token, enter a name and tick only <i>read</i>.<br>
+      3. Set the expiry time to 0. Otherwise the token stops working after an hour.<br>
+      4. Click Add New Token and copy the token. It is only shown once.<br>
+      5. The Micropub endpoint is your address followed by <i>/wp-json/micropub/1.0/endpoint</i>.<br>
+      WordPress only lists photos that were posted with a Micropub app. Images added in the block editor don't show up, and there is no camera name.
+      <br><br>
       Your blog has to answer Micropub's <i>q=source</i> query with a list of posts. The plugin picks from the newest 100 photo posts and leaves out drafts.
     github_url: https://github.com/dewey
   - keyname: micropub_url

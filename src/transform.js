@@ -32,7 +32,7 @@ function isPublic({ properties = {} }) {
 
 // A photo is a URL, or { value, alt } with camera details under "exif" where the server sends them.
 function photosOf({ properties = {} }, post) {
-  const location = placeName(properties.location?.[0]);
+  const location = placeName([properties.location].flat()[0]); // WordPress sends it without the list
   const date = dayOf(properties.published?.[0]);
   return [properties.photo || []].flat()
     .map((photo) => (typeof photo === "string" ? { value: photo } : photo))

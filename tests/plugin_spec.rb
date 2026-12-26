@@ -85,6 +85,13 @@ RSpec.describe "IndieWeb Photos" do
     end
   end
 
+  it "reads WordPress's answer: plain photo URLs, a location without a list, posts without photos" do
+    post["photo"] = [ url("portrait-1.webp") ]
+    post["location"] = post["location"].first
+    list["items"] << { "properties" => { "published" => [ "2022-05-01T12:00:00+02:00" ], "name" => [ "Text only" ], "content" => [ "Hi" ] } }
+    expect(pick.data).to include("location" => "Berlin, Germany", "photos" => [ { "url" => url("portrait-1.webp"), "alt" => "", "camera" => nil } ])
+  end
+
   it "shows the place and the day the blog wrote, whatever the time zone" do
     post["published"] = [ "2026-04-24T23:30:00-05:00" ]
     expect(render).to have_css(".title_bar .title", exact_text: "Berlin, Germany · 24 Apr 2026", normalize_ws: true)
