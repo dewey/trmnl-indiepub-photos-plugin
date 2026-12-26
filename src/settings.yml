@@ -15,7 +15,7 @@ custom_fields:
     field_type: author_bio
     name: About IndieWeb Photos
     description: >-
-      Shows a random photo from your own blog, with the place and the camera below it. Two portrait photos from the same post share a widescreen display, and two landscape photos share an upright one.
+      Shows a random photo from your own blog, with the place, the date of the post and the camera below it. Two portrait photos from the same post share a widescreen display, and two landscape photos share an upright one.
       <br><br>
       <b>Setup</b><br>
       1. Find your blog's Micropub endpoint. It's the address in the <i>rel="micropub"</i> link of your home page.<br>

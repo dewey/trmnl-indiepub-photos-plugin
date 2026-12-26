@@ -85,8 +85,25 @@ RSpec.describe "IndieWeb Photos" do
     end
   end
 
-  it "shows the camera alone without a location, and no footer without both" do
+  it "shows the place and the day the blog wrote, whatever the time zone" do
+    post["published"] = [ "2026-04-24T23:30:00-05:00" ]
+    expect(render).to have_css(".title_bar .title", exact_text: "Berlin, Germany · 24 Apr 2026", normalize_ws: true)
     post.delete("location")
+    expect(render).to have_css(".title_bar .title", exact_text: "24 Apr 2026", normalize_ws: true)
+  end
+
+  it "keeps the place and the camera in a narrow view on an upright screen, not the date" do
+    # have_no_text also finds hidden text.
+    date_shown = "document.querySelector('.title_bar .title span').checkVisibility()"
+    %w[half_vertical quadrant].each do |view|
+      expect(render(view:).evaluate(date_shown)).to be(true)
+      expect(render(view:, orientation: :portrait).evaluate(date_shown)).to be(false)
+    end
+  end
+
+  it "shows the camera alone without a place and a date, and no footer without any" do
+    post.delete("location")
+    post.delete("published")
     expect(render).to have_css(".title_bar", exact_text: "FUJIFILM X100VI", normalize_ws: true)
     post["photo"] = [ url("portrait-1.webp") ]
     expect(render).to have_no_css(".title_bar")

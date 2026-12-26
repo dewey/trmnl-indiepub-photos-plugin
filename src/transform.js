@@ -19,6 +19,7 @@ async function run(input) {
   return {
     shape: shape || "landscape",
     location: first.location,
+    date: first.date,
     photos: [first, second].filter(Boolean).map(({ url, alt, camera }) => ({ url, alt, camera })),
   };
 }
@@ -32,10 +33,11 @@ function isPublic({ properties = {} }) {
 // A photo is a URL, or { value, alt } with camera details under "exif" where the server sends them.
 function photosOf({ properties = {} }, post) {
   const location = placeName(properties.location?.[0]);
+  const date = dayOf(properties.published?.[0]);
   return [properties.photo || []].flat()
     .map((photo) => (typeof photo === "string" ? { value: photo } : photo))
     .filter((photo) => photo?.value)
-    .map(({ value, alt, exif }) => ({ url: value, alt: alt || "", camera: exif?.camera || null, location, post }));
+    .map(({ value, alt, exif }) => ({ url: value, alt: alt || "", camera: exif?.camera || null, location, date, post }));
 }
 
 // "Berlin, Germany" from an h-adr, the name of an h-card, or plain text. Coordinates and links say nothing.
@@ -45,6 +47,12 @@ function placeName(location) {
   const { name, locality, region, "country-name": country } = location.properties || {};
   const parts = [(name || locality || region)?.[0], country?.[0]].filter((part) => typeof part === "string" && part);
   return [...new Set(parts)].join(", ") || null;
+}
+
+// "26 Apr 2026", the day as the blog wrote it, whatever the time zone.
+function dayOf(published) {
+  const day = new Date(String(published).slice(0, 10));
+  return isNaN(day) ? null : day.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 }
 
 function shuffle(list) {

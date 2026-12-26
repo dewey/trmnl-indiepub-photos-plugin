@@ -19,10 +19,14 @@
 {% endtemplate %}
 
 {% template bar %}
-{% if location or camera %}
-<div class="title_bar {{ class }}">
-  <span class="title">{{ location | default: camera | escape }}</span>
-  {% if location and camera %}<span class="instance">{{ camera | escape }}</span>{% endif %}
+{% comment %}"narrow" views have no room for the place, the date and the camera on an upright screen, so the date goes.{% endcomment %}
+{% if location or date or camera %}
+<div class="title_bar">
+  <span class="title">
+    {%- if location %}{{ location | escape }}{% if date %}<span class="{% if narrow %}portrait:hidden{% endif %}"> · {{ date }}</span>{% endif %}
+    {%- else %}{{ date | default: camera | escape }}{% endif -%}
+  </span>
+  {% if camera %}{% if location or date %}<span class="instance">{{ camera | escape }}</span>{% endif %}{% endif %}
 </div>
 {% endif %}
 {% endtemplate %}
@@ -30,6 +34,6 @@
 {% template single %}
 {% if photos.size > 0 %}
 <div class="layout layout--row layout--center">{% render "photo", photo: photos[0] %}</div>
-{% render "bar", location: location, camera: photos[0].camera %}
+{% render "bar", location: location, date: date, camera: photos[0].camera, narrow: narrow %}
 {% else %}{% render "message", photos: photos %}{% endif %}
 {% endtemplate %}

@@ -5,5 +5,5 @@
   {% render "photo", photo: photos[0] %}
   {% render "photo", photo: photos[1], class: second %}
 </div>
-{% render "bar", location: location, camera: photos[0].camera %}
-{% else %}{% render "single", photos: photos, location: location %}{% endif %}
+{% render "bar", location: location, date: date, camera: photos[0].camera %}
+{% else %}{% render "single", photos: photos, location: location, date: date %}{% endif %}
