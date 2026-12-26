@@ -1,0 +1,35 @@
+---
+name: IndieWeb Photos
+description: A random photo from your blog
+strategy: polling
+polling_verb: get
+polling_url: "{{ micropub_url }}?q=source&post-type=photo&post-status=published&limit=100"
+polling_headers: "authorization=Bearer {{ api_token }}"
+refresh_interval: 60
+framework_version: latest
+no_screen_padding: 'no'
+dark_mode: 'no'
+static_data: ''
+custom_fields:
+  - keyname: about
+    field_type: author_bio
+    name: About IndieWeb Photos
+    description: >-
+      Shows a random photo from your own blog, with the place and the camera below it. Two portrait photos from the same post share a widescreen display, and two landscape photos share an upright one.
+      <br><br>
+      <b>Setup</b><br>
+      1. Find your blog's Micropub endpoint. It's the address in the <i>rel="micropub"</i> link of your home page.<br>
+      2. Create an access token on your blog. The plugin only reads, so give the token as few permissions as your blog allows.<br>
+      3. Paste both into this plugin's settings.
+      <br><br>
+      Your blog has to answer Micropub's <i>q=source</i> query with a list of posts. The plugin picks from the newest 100 photo posts and leaves out drafts.
+    github_url: https://github.com/dewey
+  - keyname: micropub_url
+    field_type: url
+    name: Micropub endpoint
+    placeholder: https://example.com/micropub
+    help_text: TRMNL has to reach it from the internet.
+  - keyname: api_token
+    field_type: password
+    name: Access token
+    description: A token from your blog that may read your posts through Micropub.

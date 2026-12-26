@@ -1,0 +1,12 @@
+# Local preview only, never uploaded to TRMNL. Set both to see your own photos in `trmnlp serve`.
+watch:
+  - .trmnlp.yml
+  - src
+
+custom_fields:
+  micropub_url: "{{ env.MICROPUB_URL }}"
+  api_token: "{{ env.MICROPUB_TOKEN }}"
+
+# The photos in tests/photos.json.
+asset_overrides:
+  https://blog.example/img/: tests/photos

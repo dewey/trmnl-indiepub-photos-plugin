@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "type": ["h-entry"],
+      "properties": {
+        "url": ["https://blog.example/photos/1"],
+        "post-status": ["published"],
+        "published": ["2026-04-24T00:00:00Z"],
+        "photo": [
+          { "value": "https://blog.example/img/portrait-1.webp", "alt": "", "exif": { "camera": "FUJIFILM X100VI", "iso": 6400 } },
+          { "value": "https://blog.example/img/portrait-2.webp", "alt": "", "exif": { "camera": "FUJIFILM X100VI", "iso": 6400 } }
+        ],
+        "location": [{ "type": ["h-adr"], "properties": { "country-name": ["Germany"], "country-code": ["DE"], "locality": ["Berlin"] } }]
+      }
+    }
+  ]
+}

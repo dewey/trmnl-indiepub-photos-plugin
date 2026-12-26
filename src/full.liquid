@@ -1,0 +1,9 @@
+{% if photos.size > 1 %}
+{% comment %}Portrait photos sit side by side on a landscape screen, landscape photos on top of each other on a portrait one. Where only one fits, the second one is hidden.{% endcomment %}
+{% if shape == "portrait" %}{% assign second = "portrait:hidden" %}{% else %}{% assign second = "hidden portrait:block" %}{% endif %}
+<div class="layout layout--row portrait:layout--col layout--center gap">
+  {% render "photo", photo: photos[0] %}
+  {% render "photo", photo: photos[1], class: second %}
+</div>
+{% render "bar", location: location, camera: photos[0].camera %}
+{% else %}{% render "single", photos: photos, location: location %}{% endif %}
